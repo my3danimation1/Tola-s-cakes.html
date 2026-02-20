@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tola's Sweet Cravings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--brown:#3e2723;
+--light-brown:#5d4037;
+--gold:#c6a75e;
+--cream:#fdf8f3;
+--green:#2e7d32;
+--red:#c62828;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--cream);overflow-x:hidden;scroll-behavior:smooth;}
+
+header{
+position:fixed;
+width:100%;
+background:rgba(62,39,35,0.95);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+z-index:1000;
+}
+.logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:24px;}
+nav ul{list-style:none;display:flex;gap:30px;}
+nav a{color:white;text-decoration:none;font-weight:500;}
+nav a:hover{color:var(--gold);}
+
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+.hero-overlay{
+background:rgba(0,0,0,0.5);
+padding:60px;
+border-radius:12px;
+}
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:48px;
+margin-bottom:20px;
+}
+
+section{padding:120px 8% 80px;}
+h2{text-align:center;margin-bottom:50px;font-family:'Playfair Display',serif;color:var(--brown);}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+}
+.product{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.4s;
+opacity:0;
+transform:translateY(40px);
+}
+.product.show{
+opacity:1;
+transform:translateY(0);
+}
+.product img{width:100%;height:250px;object-fit:cover;}
+.product-content{padding:20px;}
+.price{color:var(--light-brown);font-weight:600;margin:10px 0;}
+.product button{
+width:100%;
+padding:10px;
+background:var(--brown);
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.cart-box{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+max-width:700px;
+margin:auto;
+}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:10px;}
+.total{margin-top:15px;font-weight:600;}
+
+#contact{background:white;}
+.contact-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+max-width:1100px;
+margin:auto;
+}
+.contact-info h3{
+font-family:'Playfair Display',serif;
+color:var(--brown);
+margin-bottom:20px;
+}
+.status{font-weight:600;margin-bottom:20px;}
+.open{color:var(--green);}
+.closed{color:var(--red);}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+.contact-form button{
+width:100%;
+padding:12px;
+background:var(--brown);
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+iframe{
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+footer{
+background:var(--brown);
+color:white;
+text-align:center;
+padding:25px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#25D366;
+color:white;
+padding:14px 18px;
+border-radius:50px;
+font-weight:600;
+text-decoration:none;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+@media(max-width:768px){
+.contact-container{grid-template-columns:1fr;}
+.hero h1{font-size:32px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Tola's Sweet Cravings</div>
+<nav>
+<ul>
+<li><a href="#cakes">Cakes</a></li>
+<li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-overlay">
+<h1>Chocolate Crafted to Perfection</h1>
+</div>
+</section>
+
+<section id="cakes">
+<h2>Our Signature Cakes</h2>
+<div class="products" id="products"></div>
+</section>
+
+<section id="cart">
+<h2>Your Cart</h2>
+<div class="cart-box" id="cart-items"></div>
+<div class="total" id="total">Total: $0</div>
+<button onclick="checkout()">Checkout</button>
+</section>
+
+<section id="contact">
+<h2>Visit Our Boutique</h2>
+<div class="contact-container">
+
+<div class="contact-info">
+<h3>Tola's Sweet Cravings</h3>
+<div class="status" id="storeStatus"></div>
+
+<p><strong>Address:</strong><br>
+12 Cocoa Avenue,<br>
+Victoria Island, Lagos</p>
+
+<p><strong>Phone:</strong><br>
++234 801 234 5678</p>
+
+<p><strong>Email:</strong><br>
+info@tolassweetcravings.com</p>
+
+<p><strong>Hours:</strong><br>
+Mon–Sat: 9AM – 8PM<br>
+Sun: 11AM – 6PM</p>
+
+<iframe 
+src="https://www.google.com/maps?q=Victoria+Island+Lagos&output=embed"
+width="100%" height="250" loading="lazy"></iframe>
+</div>
+
+<div class="contact-form">
+<h3>Send Us a Message</h3>
+<input type="text" id="name" placeholder="Your Name">
+<input type="email" id="email" placeholder="Your Email">
+<textarea rows="5" id="message" placeholder="Your Message"></textarea>
+<button onclick="sendMessage()">Send Message</button>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Tola's Sweet Cravings
+</footer>
+
+<a href="https://wa.me/2348012345678" class="whatsapp" target="_blank">WhatsApp</a>
+
+<script>
+let products=[
+{id:1,name:"Royal Chocolate Layer Cake",price:120,image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"},
+{id:2,name:"Premium Fudge Delight",price:135,image:"https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=800&q=80"},
+{id:3,name:"Luxury Truffle Cake",price:150,image:"https://images.unsplash.com/photo-1605478521966-7f7e4c8c1f5b?auto=format&fit=crop&w=800&q=80"},
+{id:4,name:"Dark Cocoa Velvet",price:140,image:"https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=800&q=80"}
+];
+
+let cart=[];
+
+function renderProducts(){
+const container=document.getElementById("products");
+products.forEach(p=>{
+container.innerHTML+=`
+<div class="product">
+<img src="${p.image}">
+<div class="product-content">
+<h3>${p.name}</h3>
+<div class="price">$${p.price}</div>
+<button onclick="addToCart(${p.id})">Add to Cart</button>
+</div>
+</div>`;
+});
+observeProducts();
+}
+
+function addToCart(id){
+const product=products.find(p=>p.id===id);
+const existing=cart.find(p=>p.id===id);
+if(existing){existing.qty++;}
+else{cart.push({...product,qty:1});}
+updateCart();
+}
+
+function updateCart(){
+const box=document.getElementById("cart-items");
+const totalBox=document.getElementById("total");
+const count=document.getElementById("cart-count");
+box.innerHTML="";
+let total=0;
+cart.forEach(item=>{
+total+=item.price*item.qty;
+box.innerHTML+=`<div class="cart-item">${item.name} x${item.qty} - $${item.price*item.qty}</div>`;
+});
+totalBox.innerText="Total: $"+total;
+count.innerText=cart.length;
+}
+
+function checkout(){
+if(cart.length===0){alert("Cart is empty");return;}
+alert("Order placed successfully!");
+cart=[];
+updateCart();
+}
+
+function sendMessage(){
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const message=document.getElementById("message").value;
+if(!name || !email || !message){
+alert("Please fill all fields");
+return;
+}
+alert("Message sent successfully!");
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+document.getElementById("message").value="";
+}
+
+function storeStatus(){
+const now=new Date();
+const day=now.getDay();
+const hour=now.getHours();
+let open=false;
+
+if(day>=1 && day<=6 && hour>=9 && hour<20) open=true;
+if(day===0 && hour>=11 && hour<18) open=true;
+
+const status=document.getElementById("storeStatus");
+if(open){
+status.innerHTML="Status: Open Now";
+status.classList.add("open");
+}else{
+status.innerHTML="Status: Closed";
+status.classList.add("closed");
+}
+}
+
+function observeProducts(){
+const products=document.querySelectorAll('.product');
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+},{threshold:0.2});
+products.forEach(p=>observer.observe(p));
+}
+
+renderProducts();
+storeStatus();
+</script>
+
+</body>
+</html>
